@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendVault Shop</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+margin:0;
+padding:0;
+background:#fff;
+}
+
+header{
+padding:20px;
+text-align:center;
+box-shadow:0 2px 10px rgba(0,0,0,.1);
+}
+
+.search{
+text-align:center;
+margin:30px;
+}
+
+.search input{
+width:300px;
+padding:10px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+padding:20px;
+}
+
+.card{
+border:1px solid #ddd;
+padding:15px;
+border-radius:10px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+button{
+padding:10px 20px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+<a href="cart.html" id="cartLink">
+🛒 Cart (<span id="cartCount">0</span>)
+</a>
+</header>
+
+<div class="search">
+<input type="text" id="searchBox" placeholder="Search Products">
+</div>
+
+<div class="products" id="products">
+
+<div class="card">
+<img src="https://picsum.photos/300?11">
+<h3>Wireless Earbuds</h3>
+<p>$39.99</p>
+
+<button
+onclick="addToCart('Wireless Earbuds',39.99)">
+Add To Cart
+</button>
+
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?12">
+<h3>Smart LED Lamp</h3>
+<p>$24.99</p>
+<button
+onclick="addToCart('Smart LED Lamp',24.99)">
+Add To Cart
+</button>
+
+<div class="card">
+<img src="https://picsum.photos/300?13">
+<h3>Portable Blender</h3>
+<p>$29.99</p>
+<button
+onclick="addToCart('Portable Blender',29.99)">
+Add To Cart
+</button>
+
+<div class="card">
+<img src="https://picsum.photos/300?14">
+<h3>Phone Holder</h3>
+<p>$14.99</p>
+<button
+onclick="addToCart('Phone Holder',14.99)">
+Add To Cart
+</button>
+
+</div>
+
+<script>
+
+function updateCartCount(){
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+document.getElementById("cartCount").innerText =
+cart.length;
+
+}
+
+function addToCart(name,price){
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+cart.push({
+name:name,
+price:price
+});
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+updateCartCount();
+
+alert(name + " added to cart");
+
+}
+
+let searchBox =
+document.getElementById("searchBox");
+
+searchBox.addEventListener("keyup",function(){
+
+let value =
+this.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(function(card){
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(value)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+});
+
+updateCartCount();
+
+</script>
+
+</body>
+</html>

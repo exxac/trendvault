@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Checkout - TrendVault</title>
+
+<style>
+
+body{
+font-family:Arial,sans-serif;
+padding:20px;
+max-width:600px;
+margin:auto;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+}
+
+button{
+padding:12px 20px;
+background:black;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Checkout</h1>
+
+<input type="text" id="name" placeholder="Full Name">
+
+<input type="email" id="email" placeholder="Email">
+
+<input type="text" id="address" placeholder="Address">
+
+<input type="text" id="city" placeholder="City">
+
+<input type="text" id="phone" placeholder="Phone Number">
+
+<button onclick="placeOrder()">
+Place Order
+</button>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+if(cart.length === 0){
+
+alert("Your cart is empty.");
+
+window.location.href = "shop.html";
+
+}
+
+function placeOrder(){
+
+let name =
+document.getElementById("name").value.trim();
+
+let email =
+document.getElementById("email").value.trim();
+
+let address =
+document.getElementById("address").value.trim();
+
+let city =
+document.getElementById("city").value.trim();
+
+let phone =
+document.getElementById("phone").value.trim();
+
+if(
+name === "" ||
+email === "" ||
+address === "" ||
+city === "" ||
+phone === ""
+){
+alert("Please fill all details.");
+return;
+}
+
+alert("Order Successfully Placed!");
+
+localStorage.removeItem("cart");
+
+window.location.href="index.html";
+
+}
+
+</script>
+
+</body>
+</html>

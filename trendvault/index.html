@@ -1,0 +1,290 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TrendVault</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#fff;
+color:#333;
+}
+
+header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo-icon{
+display:inline-block;
+width:40px;
+height:40px;
+line-height:40px;
+text-align:center;
+background:black;
+color:white;
+border-radius:10px;
+font-weight:bold;
+font-size:22px;
+margin-right:8px;
+}
+
+.logo-text{
+font-size:28px;
+font-weight:bold;
+}
+
+.tagline{
+font-size:12px;
+font-style:italic;
+letter-spacing:2px;
+color:#777;
+margin-top:2px;
+}
+
+nav a{
+text-decoration:none;
+color:#333;
+margin-left:20px;
+}
+
+.hero{
+text-align:center;
+padding:100px 20px;
+background:#f8f8f8;
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:20px;
+}
+
+.hero p{
+font-size:18px;
+margin-bottom:30px;
+}
+
+.btn{
+display:inline-block;
+padding:15px 30px;
+background:black;
+color:white;
+text-decoration:none;
+border-radius:8px;
+}
+
+.section{
+padding:80px 8%;
+}
+
+.section h2{
+text-align:center;
+margin-bottom:40px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+border:1px solid #ddd;
+border-radius:12px;
+padding:15px;
+text-align:center;
+}
+
+.card img{
+width:100%;
+border-radius:10px;
+}
+
+.price{
+font-size:20px;
+font-weight:bold;
+margin:10px 0;
+}
+
+.rating{
+color:gold;
+margin-bottom:10px;
+}
+
+button{
+padding:10px 20px;
+border:none;
+background:black;
+color:white;
+border-radius:5px;
+cursor:pointer;
+}
+
+.features{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.feature{
+padding:25px;
+border:1px solid #ddd;
+border-radius:10px;
+text-align:center;
+}
+
+.review{
+background:#f5f5f5;
+padding:20px;
+margin-bottom:15px;
+border-radius:10px;
+}
+
+.newsletter{
+text-align:center;
+}
+
+.newsletter input{
+padding:12px;
+width:300px;
+max-width:90%;
+}
+
+footer{
+background:#111;
+color:white;
+padding:30px;
+text-align:center;
+margin-top:50px;
+}
+
+footer a{
+color:white;
+margin:0 10px;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">
+<span class="logo-icon">TV</span>
+<span class="logo-text">TrendVault</span>
+<div class="tagline">by exxac</div>
+</div>
+
+<nav>
+<a href="#">Home</a>
+<a href="shop.html">Shop</a>
+<a href="#">About</a>
+<a href="mailto:yourmail@gmail.com?subject=TrendVault%20Support%20Request">
+Contact
+</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Trending Products Delivered to Your Door</h1>
+<p>Discover innovative products at affordable prices.</p>
+<a href="shop.html" class="btn">Shop Now</a>
+</section>
+
+<section class="section">
+<h2>Featured Products</h2>
+
+<div class="products">
+
+<div class="card">
+<img src="https://picsum.photos/300?1">
+<h3>Wireless Earbuds</h3>
+<div class="price">$39.99</div>
+<div class="rating">★★★★★</div>
+<button>Add To Cart</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?2">
+<h3>Smart LED Lamp</h3>
+<div class="price">$24.99</div>
+<div class="rating">★★★★☆</div>
+<button>Add To Cart</button>
+</div>
+
+<div class="card">
+<img src="https://picsum.photos/300?3">
+<h3>Portable Blender</h3>
+<div class="price">$29.99</div>
+<div class="rating">★★★★★</div>
+<button>Add To Cart</button>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>Why Choose Us</h2>
+
+<div class="features">
+
+<div class="feature">
+<h3>Fast Shipping</h3>
+<p>Quick worldwide delivery.</p>
+</div>
+
+<div class="feature">
+<h3>Secure Payments</h3>
+<p>Trusted checkout protection.</p>
+</div>
+
+<div class="feature">
+<h3>Quality Products</h3>
+<p>Carefully selected trending items.</p>
+</div>
+
+</div>
+</section>
+
+<section class="section">
+<h2>Customer Reviews</h2>
+
+<div class="review">
+★★★★★ Amazing products and fast shipping.
+</div>
+
+<div class="review">
+★★★★★ Great quality for the price.
+</div>
+</section>
+
+<section class="section newsletter">
+<h2>Subscribe To Newsletter</h2>
+<input type="email" placeholder="Enter Email">
+<button>Subscribe</button>
+</section>
+
+<footer>
+<p>© 2026 TrendVault</p>
+<br>
+<a href="#">About</a>
+<a href="contact.html">Contact</a>
+<a href="#">Shipping Policy</a>
+<a href="#">Return Policy</a>
+</footer>
+
+</body>
+</html>
+```
